@@ -1,0 +1,37 @@
+﻿ID,Method,Equivalence class / scenario,Valid / invalid,Boundary,Test values,Expected result
+DT-01,InputValidator.parseSide,Minimal natural number,valid,lower bound,1,1
+DT-02,InputValidator.parseSide,Ordinary natural numbers,valid,–,2; 5; 100,the number
+DT-03,InputValidator.parseSide,Maximal int,valid,upper bound,2147483647,2147483647
+DT-04,InputValidator.parseSide,Surrounding spaces / explicit +,valid,–,"""  7  ""; ""+5""; ""007""","7, 5, 7"
+DT-05,InputValidator.parseSide,Zero,invalid,just below lower bound,0; -0; +0,"error ""not a positive number"""
+DT-06,InputValidator.parseSide,Negative numbers,invalid,–,-1; -100; -2147483648; -2147483649,"error ""not a positive number"""
+DT-07,InputValidator.parseSide,Above int range,invalid,just above upper bound,2147483648; 99999999999999999999,"error ""too large"""
+DT-08,InputValidator.parseSide,Fractional / exponent numbers,invalid,–,"3.5; 3,5; 1e3; 5.0","error ""not an integer"""
+DT-09,InputValidator.parseSide,Non-numeric text,invalid,–,abc; five; 12a; 0x1F; 1 2; --5; +; -,"error ""not an integer"""
+DT-10,InputValidator.parseSide,Empty / blank / null,invalid,–,"""""; ""   ""; ""\t""; ""\n""; null","error ""must not be empty"""
+DT-11,TriangleClassifier.isTriangle,"x + y > z, equilateral",valid,minimal sides,"(1,1,1); (5,5,5)",true
+DT-12,TriangleClassifier.isTriangle,"x + y > z, isosceles / scalene",valid,–,"(2,2,3); (3,4,5); (4,5,6)",true
+DT-13,TriangleClassifier.isTriangle,x + y − z = 1 (just valid),valid,closest valid point,"(2,3,4); (2,2,3); (1,2147483647,2147483647)",true
+DT-14,TriangleClassifier.isTriangle,x + y = z (degenerate),invalid,boundary,"(1,1,2); (1,2,3); (2,3,5) and all permutations",false
+DT-15,TriangleClassifier.isTriangle,x + y < z,invalid,closest invalid point = −1,"(1,2,4); (1,1,3); (1,1,100) and all permutations",false
+DT-16,TriangleClassifier.isTriangle,Large sides (overflow check),valid,upper bound,"(2147483647,2147483647,2147483647)",true
+DT-17,TriangleClassifier.isTriangle,"Large sides, not a triangle",invalid,–,"(1,1,2147483647); (1073741823,1073741824,2147483647)",false
+DT-18,TriangleClassifier.isTriangle,A non-positive side (defensive),invalid,lower bound,"(0,1,1); (1,0,1); (1,1,0); (-1,2,2); (-2147483648,-2147483648,-2147483648)",false
+DT-19,TriangleClassifier.classify,x² + y² = z²,valid,boundary acute/obtuse,"(3,4,5); (5,12,13); (6,8,10); (8,15,17); (20,21,29)",RIGHT
+DT-20,TriangleClassifier.classify,"Right, hypotenuse in any position",valid,–,"(3,4,5) in all permutations, (13,12,5)",RIGHT
+DT-21,TriangleClassifier.classify,x² + y² > z² – equilateral,valid,–,"(1,1,1); (2147483647,2147483647,2147483647)",ACUTE
+DT-22,TriangleClassifier.classify,x² + y² > z² – general,valid,–,"(4,5,6); (4,4,5); (2,2,2); (6,7,8)",ACUTE
+DT-23,TriangleClassifier.classify,"Acute, closest to right",valid,x² + y² − z² = +1,"(5,5,7): 50 − 49 = 1; (4,7,8): 65 − 64 = 1, also reordered (8,7,4)",ACUTE
+DT-24,TriangleClassifier.classify,x² + y² < z² – general,valid,–,"(2,3,4); (3,4,6); (7,8,14), also reordered (14,8,7)",OBTUSE
+DT-25,TriangleClassifier.classify,"Obtuse, closest to right",valid,x² + y² − z² = −1,"(2,2,3): 8 − 9 = −1; (4,8,9): 80 − 81 = −1, also reordered (9,4,8)",OBTUSE
+DT-26,TriangleClassifier.classify,Obtuse with large sides,valid,upper bound,"(1073741823,1073741824,2147483646)",OBTUSE
+DT-27,TriangleClassifier.classify,Not a triangle passed to classify,invalid,–,"(1,2,3); (1,1,5); (0,4,5); (-3,4,5)",IllegalArgumentException
+DT-28,TriangleApp,Right triangle,–,–,3; 4; 5,"""… Type: right-angled triangle."""
+DT-29,TriangleApp,Acute triangle,–,–,4; 5; 6,"""… Type: acute-angled triangle."""
+DT-30,TriangleApp,Obtuse triangle,–,–,2; 3; 4,"""… Type: obtuse-angled triangle."""
+DT-31,TriangleApp,Not a triangle,–,–,1; 2; 3,"""These numbers are NOT the sides of a triangle."""
+DT-32,TriangleApp,Invalid value then valid (re-prompt),–,–,abc; 0; 3; -4; 4; 5,"error messages, then ""right-angled"""
+DT-33,TriangleApp,Input ends early (Ctrl+D),–,–,3; 4,"""Input ended before three numbers were entered."""
+DT-34,TriangleApp,readSide returns one valid side,–,–,"7; "" 12 ""; 2147483647",returns 7; 12; 2147483647
+DT-35,TriangleApp,readSide on an empty input stream,–,–,no lines,returns null
+DT-36,TriangleApp,main uses the real console streams,–,–,6; 8; 10,"""… Type: right-angled triangle."""
